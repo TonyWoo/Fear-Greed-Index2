@@ -1,32 +1,32 @@
 const CATEGORIES = [
   {
-    range: '0–25',
+    range: '0 – 24',
     label: 'Extreme Fear',
     color: '#ea3943',
     description:
       'Investors are panicking. Markets are oversold and may be due for a reversal. Historically, this is when the best buying opportunities emerge.',
   },
   {
-    range: '25–45',
+    range: '25 – 49',
     label: 'Fear',
-    color: '#f68a1c',
+    color: '#f7931a',
     description:
       'Investors are worried. Caution prevails and prices may continue to drop, but sentiment is turning bearish.',
   },
   {
-    range: '45–55',
+    range: '50',
     label: 'Neutral',
     color: '#f9d423',
-    description: 'Sentiment is balanced. No extreme emotions driving the market in either direction.',
+    description: 'Sentiment is perfectly balanced. No extreme emotions driving the market in either direction.',
   },
   {
-    range: '55–75',
+    range: '51 – 74',
     label: 'Greed',
     color: '#93c54b',
     description: 'Investors are getting bullish. Momentum is building and risk appetite is increasing.',
   },
   {
-    range: '75–100',
+    range: '75 – 100',
     label: 'Extreme Greed',
     color: '#3cb878',
     description:
