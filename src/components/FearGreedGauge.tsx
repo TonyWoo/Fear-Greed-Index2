@@ -62,7 +62,7 @@ export default function FearGreedGauge({ value, classification, timestamp }: Gau
 
   return (
     <div className="flex flex-col items-center">
-      <svg viewBox="0 0 400 240" className="w-full max-w-md h-auto">
+      <svg viewBox="0 0 400 260" className="w-full max-w-md h-auto">
         <defs>
           <filter id="glow">
             <feGaussianBlur stdDeviation="2" result="blur" />
@@ -147,10 +147,10 @@ export default function FearGreedGauge({ value, classification, timestamp }: Gau
         <circle cx={CX} cy={CY} r={5} fill="#fff" />
 
         {/* Center value */}
-        <text x={CX} y={CY + 32} textAnchor="middle" className="text-[42px] font-extrabold" fill="#111827">
+        <text x={CX} y={CY + 48} textAnchor="middle" className="text-[36px] font-extrabold" fill="#111827">
           {value}
         </text>
-        <text x={CX} y={CY + 50} textAnchor="middle" className="text-xs" fill="#9ca3af">
+        <text x={CX} y={CY + 64} textAnchor="middle" className="text-[11px]" fill="#9ca3af">
           Fear & Greed Index
         </text>
       </svg>

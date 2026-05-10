@@ -1,10 +1,13 @@
+import { useState } from 'react';
 import { useFearGreedIndex } from './hooks/useFearGreedIndex';
 import FearGreedGauge from './components/FearGreedGauge';
+import Gauge3D from './components/Gauge3D';
 import HistoryChart from './components/HistoryChart';
 import InfoPanel from './components/InfoPanel';
 
 export default function App() {
   const { data, loading, error, refetch } = useFearGreedIndex();
+  const [view3D, setView3D] = useState(true);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50">
@@ -22,11 +25,20 @@ export default function App() {
               <p className="text-[11px] text-gray-400">CNN Market Sentiment Tracker</p>
             </div>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             {data && (
               <span className="text-xs text-gray-400 hidden sm:inline">
                 Updated {new Date(parseInt(data.timestamp) * 1000).toLocaleDateString()}
               </span>
+            )}
+            {data && (
+              <button
+                onClick={() => setView3D(!view3D)}
+                className="px-3 py-2 text-xs font-medium rounded-lg border border-gray-200 bg-white hover:bg-gray-50 active:scale-95 transition-all shadow-sm"
+                title={view3D ? 'Switch to 2D' : 'Switch to 3D'}
+              >
+                {view3D ? '2D' : '3D'}
+              </button>
             )}
             <button
               onClick={refetch}
@@ -66,7 +78,11 @@ export default function App() {
           <>
             {/* Gauge */}
             <section className="mb-12">
-              <FearGreedGauge value={Number(data.value)} classification={data.value_classification} timestamp={data.timestamp} />
+              {view3D ? (
+                <Gauge3D value={Number(data.value)} classification={data.value_classification} />
+              ) : (
+                <FearGreedGauge value={Number(data.value)} classification={data.value_classification} timestamp={data.timestamp} />
+              )}
             </section>
 
             {/* History */}
