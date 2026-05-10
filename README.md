@@ -1,73 +1,71 @@
-# React + TypeScript + Vite
+# Fear & Greed Index
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A real-time dashboard for the [CNN Fear & Greed Index](https://alternative.me/crypto/fear-and-greed-index/), tracking cryptocurrency market sentiment with live data and 30-day history visualization.
 
-Currently, two official plugins are available:
+![React](https://img.shields.io/badge/React-19-blue) ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-blue) ![Vite](https://img.shields.io/badge/Vite-8.0-purple) ![Tailwind](https://img.shields.io/badge/Tailwind-4.0-cyan)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Live sentiment gauge** — visual meter from Extreme Fear (0) to Extreme Greed (100)
+- **30-day history chart** — trend line with color-coded sentiment zones
+- **Classification colors** — five sentiment tiers with intuitive red-to-green gradients
+- **Educational panel** — explains what each sentiment level means
+- **One-click refresh** — pull latest data from the API
+- **Responsive** — works on desktop and mobile
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+| Layer | Technology |
+|-------|-----------|
+| Framework | React 19 |
+| Language | TypeScript |
+| Build | Vite 8 |
+| Styling | Tailwind CSS 4 |
+| Data | [Alternative.me API](https://api.alternative.me/fng/) |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Quick Start
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open http://localhost:5173 in your browser.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start dev server with HMR |
+| `npm run build` | Type-check and production build |
+| `npm run preview` | Preview production build locally |
+| `npm run lint` | Run ESLint |
+
+## Project Structure
+
 ```
+src/
+├── components/
+│   ├── FearGreedGauge.tsx    # Semi-circular sentiment gauge
+│   ├── HistoryChart.tsx      # 30-day trend chart
+│   └── InfoPanel.tsx         # Sentiment classification guide
+├── hooks/
+│   └── useFearGreedIndex.ts  # Data fetching + state management
+├── App.tsx                   # Main layout and routing
+├── types.ts                  # TypeScript interfaces + color maps
+└── main.tsx                  # Entry point
+```
+
+## Sentiment Scale
+
+| Range | Classification | Color |
+|-------|---------------|-------|
+| 0 – 24 | Extreme Fear | Red |
+| 25 – 49 | Fear | Orange |
+| 50 | Neutral | Yellow |
+| 51 – 74 | Greed | Lime |
+| 75 – 100 | Extreme Greed | Green |
+
+## Data Source
+
+Data provided by the [Alternative.me Fear & Greed Index API](https://api.alternative.me/fng/). Updated daily.
